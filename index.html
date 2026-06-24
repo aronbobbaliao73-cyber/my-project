@@ -1,108 +1,118 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Simple Google Form</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      background: #f9f9f9;
-      padding: 20px;
-    }	
-    form {
-      background: #fff;
-      padding: 20px;
-      max-width: 500px;
-      margin: auto;
-      border-radius: 8px;
-      box-shadow: 0 0 10px rgba(0,0,0,0.1);
-    }
-    label {
-      display: block;
-      margin-top: 15px;
-      font-weight: bold;
-    }
-    input[type="text"],
-    select,
-    textarea {
-      width: 100%;
-      padding: 8px;
-      margin-top: 5px;
-      border-radius: 4px;
-      border: 1px solid #ccc;
-      box-sizing: border-box;
-    }
-    fieldset {
-      margin-top: 20px;
-      padding: 10px;
-      border-radius: 5px;
-      border: 1px solid #ddd;
-    }
-    button {
-      margin-top: 20px;
-      padding: 10px 20px;
-      background: #28a745;
-      color: white;
-      border: none;
-      border-radius: 4px;
-      cursor: pointer;
-    }
-    button:hover {
-      background: #218838;
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gym Membership Form</title>
+<style>
+body {
+   margin: 0;
+   font-family: Arial, sans-serif;
+   background: #0b0b0b;
+   color: white;
+}
+/* Center container */
+.container {
+   max-width: 450px;
+   margin: 60px auto;
+   padding: 30px;
+   background: #121212;
+   border: 1px solid #1f1f1f;
+   border-radius: 15px;
+   box-shadow: 0 0 20px rgba(0,255,100,0.15);
+}
+/* Header */
+h1 {
+   text-align: center;
+   color: #00ff66;
+   letter-spacing: 2px;
+   margin-bottom: 5px;
+}
+p.subtitle {
+   text-align: center;
+   color: #aaa;
+   margin-bottom: 25px;
+}
+/* Inputs */
+input, select {
+   width: 100%;
+   padding: 12px;
+   margin: 10px 0;
+   background: #1a1a1a;
+   border: 1px solid #2a2a2a;
+   border-radius: 8px;
+   color: white;
+   outline: none;
+}
+input:focus, select:focus {
+   border-color: #00ff66;
+   box-shadow: 0 0 8px rgba(0,255,100,0.3);
+}
+/* Button */
+button {
+   width: 100%;
+   padding: 12px;
+   margin-top: 15px;
+   background: #00ff66;
+   border: none;
+   border-radius: 8px;
+   font-weight: bold;
+   cursor: pointer;
+   color: black;
+   transition: 0.2s;
+}
+button:hover {
+   background: #00cc55;
+   transform: scale(1.02);
+}
+/* small footer */
+.footer {
+   text-align: center;
+   margin-top: 15px;
+   font-size: 12px;
+   color: #666;
+}
+</style>
 </head>
 <body>
-
-<form id="googleForm">
-  <label for="name">Name</label>
-  <input type="text" name="name" id="name" required>
-
-  <label for="gender">Gender</label>
-  <select name="gender" id="gender">
-    <option value="Male">Male</option>
-    <option value="Female">Female</option>
-    <option value="Other">Other</option>
-  </select>
-
-  <fieldset>
-    <legend>Age Group</legend>
-    <label><input type="radio" name="ageGroup" value="Under 18"> Under 18</label>
-    <label><input type="radio" name="ageGroup" value="18-30"> 18-30</label>
-    <label><input type="radio" name="ageGroup" value="31-50"> 31-50</label>
-    <label><input type="radio" name="ageGroup" value="51+"> 51+</label>
-  </fieldset>
-
-  <label for="comments">Comments</label>
-  <textarea name="comments" id="comments" rows="4"></textarea>
-
-  <button type="submit">Submit</button>
+<div class="container">
+<h1>IRON CORE GYM</h1>
+<p class="subtitle">Membership Registration</p>
+<form id="gymForm">
+<input type="text" id="name" placeholder="Full Name" required>
+<input type="email" id="email" placeholder="Email Address" required>
+<input type="number" id="age" placeholder="Age" required>
+<select id="plan">
+<option value="basic">Basic Plan</option>
+<option value="pro">Pro Plan</option>
+<option value="elite">Elite Plan</option>
+</select>
+<button type="submit">JOIN NOW</button>
 </form>
-
+<div class="footer">No excuses. Train harder.</div>
+</div>
 <script>
-
-// the address which you will attach here will be generated in the Google Apps Script
-  const scriptURL = 'https://script.google.com/macros/s/AKfycbwDVqyiwTYty3OI0Yi9qj3PIJ9ao4oOL3WPToQsvc03KoETTiLFqFwlpdQ3k36bYsWT/exec';
-  const form = document.getElementById('googleForm');
-
-//When the user clicks the submit button, this function runs.
- form.addEventListener('submit', e => {
-   e.preventDefault();
-   fetch(scriptURL, {
-       method: 'POST',
-       mode: 'no-cors',
-       body: new FormData(form)
-   })
-   .then(() => {
-       alert("Form submitted successfully!");
-       form.reset();
-   })
-   .catch(error => {
-       console.error(error);
-       alert("Error: " + error.message);
-   });
+document.getElementById("gymForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const data = {
+        name: document.getElementById("name").value,
+        email: document.getElementById("email").value,
+        age: document.getElementById("age").value,
+        plan: document.getElementById("plan").value
+    };
+    
+    await fetch("https://script.google.com/macros/s/AKfycbwNtTZHSRqpbEVDWcIe0_C1C04XvpohhgteLLmqcA_ZAXpB7CX_csYlQznX1mFgCbkd/exec", {
+        method: "POST",
+        mode: "no-cors", // Tells the browser not to panic about security cross-origins
+        headers: {
+            "Content-Type": "text/plain" // Forces the browser to send the payload cleanly
+        },
+        body: JSON.stringify(data)
+    });
+    
+    alert("Membership submitted!");
+    this.reset();
 });
 </script>
-
 </body>
 </html>
-
